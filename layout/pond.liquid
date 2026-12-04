@@ -11,15 +11,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    {%- if template.name == 'index' -%}<link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">{%- endif -%}
     {{ 'pp-cream.css' | asset_url | stylesheet_tag }}
     {{ content_for_header }}
   </head>
-  <body class="t-{{ template.name }}">
+  <body class="t-{{ template.name }}" style="background:#f1ece2!important">
     <a class="pp-skip" href="#MainContent">Skip to content</a>
-    <header class="pp-top">
+    <div class="pp-top" role="banner">
       <a class="pp-word" href="{{ routes.root_url }}" aria-label="Pink Plume home">pink <em>plume</em></a>
       <a class="pp-bag" href="{{ routes.cart_url }}">bag ({{ cart.item_count }})</a>
-    </header>
+    </div>
     <main class="pp-wrap{% if template.name == 'collection' or template.name == 'list-collections' or template.name == 'search' or template.name == 'blog' or template.name == 'product' or template.name == 'cart' %} wide{% endif %}" id="MainContent">
       {%- if request.page_type == 'policy' -%}
         <article class="pp-card pp-rte pp-policy">{{ content_for_layout }}</article>
@@ -27,7 +28,7 @@
         {{ content_for_layout }}
       {%- endif -%}
     </main>
-    <footer class="pp-foot">
+    <div class="pp-foot" role="contentinfo">
       <a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">terms and policies</a>
       <a href="{{ routes.search_url }}">search</a>
       <a href="https://www.instagram.com/pinkplumestudio/" target="_blank" rel="noopener">instagram</a>
@@ -35,13 +36,12 @@
       <a href="https://www.youtube.com/@PinkPlumeStudio" target="_blank" rel="noopener">youtube</a>
       <a href="https://ca.pinterest.com/pinkplumestudio/" target="_blank" rel="noopener">pinterest</a>
       <span>&copy; {{ 'now' | date: '%Y' }} pink plume</span>
-    </footer>
-    <nav class="pp-nav" aria-label="Pages">
+    </div>
+    <div class="pp-nav" role="navigation" aria-label="Pages">
       <a href="{{ routes.all_products_collection_url }}"{% if template.name == 'collection' or template.name == 'product' %} aria-current="page"{% endif %}>shop</a>
       <a href="{{ pages.about.url | default: '/pages/about' }}"{% if page.handle == 'about' %} aria-current="page"{% endif %}>about</a>
       <a href="{{ pages.faq.url | default: '/pages/faq' }}"{% if page.handle == 'faq' %} aria-current="page"{% endif %}>faq</a>
       <a href="{{ pages.contact.url | default: '/pages/contact' }}"{% if page.handle == 'contact' %} aria-current="page"{% endif %}>contact</a>
-    </nav>
-<pre id="ppDbg" style="position:fixed;left:0;top:60px;right:0;z-index:99999;background:#fff;color:#000;font:11px/1.3 monospace;white-space:pre-wrap;margin:0;padding:6px"></pre><script>addEventListener('load',function(){setTimeout(function(){var g=getComputedStyle,o=[],b=document.body,h=document.documentElement;o.push('body bg '+g(b).backgroundColor+' | html bg '+g(h).backgroundColor+' | body color '+g(b).color);o.push('--grey='+g(h).getPropertyValue('--grey')+' --cream='+g(h).getPropertyValue('--cream')+' scheme='+g(h).colorScheme+' dark='+matchMedia('(prefers-color-scheme: dark)').matches);o.push('html class='+h.className+' filter='+g(h).filter+' body filter='+g(b).filter+' blend='+g(b).mixBlendMode);var e=document.elementsFromPoint(30,400).slice(0,5).map(function(x){return x.tagName+'.'+(x.className||'')+'#'+x.id+'['+g(x).backgroundColor+']'});o.push(e.join(' > '));o.push([].map.call(document.styleSheets,function(s){return (s.href||'inline').slice(-40)}).join(', '));var f=document.querySelector('.pp-foot a');if(f)o.push('foot a color '+g(f).color);document.getElementById('ppDbg').textContent=o.join('\n');},1500);});</script>
+    </div>
   </body>
 </html>
