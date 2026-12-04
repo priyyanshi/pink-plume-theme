@@ -1,6 +1,6 @@
 # Pink Plume — project guide (read before changing anything)
 
-Handmade-jewellery store, pinkplumestudio.com (Shopify, CAD). Theme `pink-plume-theme/main` is the published theme: **a push goes live**. The old Savor theme (…/149923299507) must never be touched. The owner's personal email stays private.
+Handmade-jewellery store, pinkplumestudio.com (Shopify, CAD). The GitHub repo syncs to the Shopify theme `pink-plume-theme/main` (…/156136308915). As of 4 Dec 2026 that theme is **unpublished**: a push updates it but does not go live. The live theme is still Savor (…/149923299507), which must never be touched. If the owner publishes `pink-plume-theme/main`, every push goes live from then on, so check its role before pushing. The owner's personal email stays private.
 
 ## Where things stand (December 2026)
 The owner restarted the design. `main` is now the **simple cream version**. The earlier Three.js cloud site (sky, 3D shop room, water pages) is kept on the branch `cloud-version` and is not to be merged back without being asked.
