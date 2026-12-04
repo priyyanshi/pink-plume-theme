@@ -1,5 +1,10 @@
 # Pink Plume: page record
 
+**December 2026: `main` is now the simple cream version** (one shell `layout/theme.liquid` = `layout/pond.liquid`, one stylesheet `assets/pp-cream.css`, home = `sections/pp-home.liquid`). The cloud site described below lives on the branch `cloud-version`.
+
+---
+
+
 Status key: **final** = you're happy, leave alone. **v1** = first pass to match the theme (lake/cloud look, palette, Sacramento + DM Sans). **todo** = still on the Savor engine, needs a pass. Everything in **v1** and **todo** is on your "improve properly" list.
 
 ## Final

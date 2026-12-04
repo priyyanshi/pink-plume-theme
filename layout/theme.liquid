@@ -2,34 +2,23 @@
 <html lang="{{ request.locale.iso_code }}">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="google-site-verification" content="m6xDqYvIIXt8gOWpsgDxRx-idg-DqqrTiyjvyy1Mf8E">
     <title>{{ page_title }}{% unless page_title contains shop.name %} – {{ shop.name }}{% endunless %}</title>
     {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
     <link rel="canonical" href="{{ canonical_url }}">
     {%- if settings.favicon != blank -%}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">{%- endif -%}
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sacramento&display=swap" rel="stylesheet">
-    <script>window.PP_WATER={{ 'pp-water.jpg' | asset_url | json }};</script>
-    <script>
-      /* same light as the home page: night 7pm-7am, sunrise/sunset 7-9am and 5-7pm, otherwise day, unless a sky was chosen there */
-      (function(){var d=document.documentElement,t='day',sky='auto',th='';try{sky=localStorage.getItem('pp-sky')||'auto';th=localStorage.getItem('pp-theme')||'';}catch(e){}
-        if(sky==='auto'){var h=new Date().getHours();t=(h>=19||h<7)?'night':(h<9||h>=17)?'sunset':'day';}else if(sky==='sunset')t='sunset';else if(th==='night')t='night';
-        d.dataset.tone=t;try{if(sessionStorage.getItem('pp-zoom')){d.classList.add('zin');sessionStorage.removeItem('pp-zoom');}}catch(e){}})();
-    </script>
-    {{ 'pp-pond.css' | asset_url | stylesheet_tag }}
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    {{ 'pp-cream.css' | asset_url | stylesheet_tag }}
     {{ content_for_header }}
   </head>
-  <body data-page="{{ page.handle }}">
-    <canvas id="pond" aria-hidden="true"></canvas>
-    <div class="pp-veil" aria-hidden="true"></div>
+  <body class="t-{{ template.name }}">
+    <a class="pp-skip" href="#MainContent">Skip to content</a>
     <header class="pp-top">
-      <a class="pp-logo" href="{{ routes.root_url }}" aria-label="Pink Plume home"><img class="td" src="{{ 'pp-logo-day.png' | asset_url }}" alt=""><img class="ts" src="{{ 'pp-logo-sunset.png' | asset_url }}" alt=""></a>
-      <div class="pp-btns">
-        <a class="icon-btn" id="ppSearch" href="{{ routes.search_url }}" aria-label="Search"><img class="td" src="{{ 'pp-search-day.png' | asset_url }}" alt=""><img class="ts" src="{{ 'pp-search-sunset.png' | asset_url }}" alt=""></a>
-        <button class="icon-btn" id="ppTheme" type="button" aria-label="Time of day"><img class="td" src="{{ 'pp-theme-day.png' | asset_url }}" alt=""><img class="ts" src="{{ 'pp-theme-sunset.png' | asset_url }}" alt=""></button>
-        <button class="icon-btn" id="ppMenu" type="button" aria-label="Open menu"><img class="td" src="{{ 'pp-menu-day.png' | asset_url }}" alt=""><img class="ts" src="{{ 'pp-menu-sunset.png' | asset_url }}" alt=""></button>
-      </div>
+      <a class="pp-word" href="{{ routes.root_url }}" aria-label="Pink Plume home">pink <em>plume</em></a>
+      <a class="pp-bag" href="{{ routes.cart_url }}">bag ({{ cart.item_count }})</a>
     </header>
     <main class="pp-wrap{% if template.name == 'collection' or template.name == 'list-collections' or template.name == 'search' or template.name == 'blog' or template.name == 'product' or template.name == 'cart' %} wide{% endif %}" id="MainContent">
       {%- if request.page_type == 'policy' -%}
@@ -39,15 +28,19 @@
       {%- endif -%}
     </main>
     <footer class="pp-foot">
-      <a class="ft" href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}" aria-label="Terms and policies"><img class="td" src="{{ 'pp-f-terms-day.png' | asset_url }}" alt=""><img class="ts" src="{{ 'pp-f-terms-sunset.png' | asset_url }}" alt=""></a>
-      <nav class="social" aria-label="Social media">
-        <a href="https://www.instagram.com/pinkplumestudio/" target="_blank" rel="noopener" aria-label="Instagram"><img class="td" src="{{ 'pp-f-instagram-day.png' | asset_url }}" alt=""><img class="ts" src="{{ 'pp-f-instagram-sunset.png' | asset_url }}" alt=""></a>
-        <a href="https://www.youtube.com/@PinkPlumeStudio" target="_blank" rel="noopener" aria-label="YouTube"><img class="td" src="{{ 'pp-f-youtube-day.png' | asset_url }}" alt=""><img class="ts" src="{{ 'pp-f-youtube-sunset.png' | asset_url }}" alt=""></a>
-        <a href="https://www.tiktok.com/@pinkplumestudio" target="_blank" rel="noopener" aria-label="TikTok"><img class="td" src="{{ 'pp-f-tiktok-day.png' | asset_url }}" alt=""><img class="ts" src="{{ 'pp-f-tiktok-sunset.png' | asset_url }}" alt=""></a>
-        <a href="https://ca.pinterest.com/pinkplumestudio/" target="_blank" rel="noopener" aria-label="Pinterest"><img class="td" src="{{ 'pp-f-pinterest-day.png' | asset_url }}" alt=""><img class="ts" src="{{ 'pp-f-pinterest-sunset.png' | asset_url }}" alt=""></a>
-      </nav>
-      <p class="ft" aria-label="© {{ 'now' | date: '%Y' }} Pink Plume"><img class="td" src="{{ 'pp-f-copy-day.png' | asset_url }}" alt=""><img class="ts" src="{{ 'pp-f-copy-sunset.png' | asset_url }}" alt=""></p>
+      <a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">terms and policies</a>
+      <a href="{{ routes.search_url }}">search</a>
+      <a href="https://www.instagram.com/pinkplumestudio/" target="_blank" rel="noopener">instagram</a>
+      <a href="https://www.tiktok.com/@pinkplumestudio" target="_blank" rel="noopener">tiktok</a>
+      <a href="https://www.youtube.com/@PinkPlumeStudio" target="_blank" rel="noopener">youtube</a>
+      <a href="https://ca.pinterest.com/pinkplumestudio/" target="_blank" rel="noopener">pinterest</a>
+      <span>&copy; {{ 'now' | date: '%Y' }} pink plume</span>
     </footer>
-    <script src="{{ 'pp-pond.js' | asset_url }}" defer></script>
+    <nav class="pp-nav" aria-label="Pages">
+      <a href="{{ routes.all_products_collection_url }}"{% if template.name == 'collection' or template.name == 'product' %} aria-current="page"{% endif %}>shop</a>
+      <a href="{{ pages.about.url | default: '/pages/about' }}"{% if page.handle == 'about' %} aria-current="page"{% endif %}>about</a>
+      <a href="{{ pages.faq.url | default: '/pages/faq' }}"{% if page.handle == 'faq' %} aria-current="page"{% endif %}>faq</a>
+      <a href="{{ pages.contact.url | default: '/pages/contact' }}"{% if page.handle == 'contact' %} aria-current="page"{% endif %}>contact</a>
+    </nav>
   </body>
 </html>
