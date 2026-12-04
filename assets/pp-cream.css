@@ -3,6 +3,8 @@
   --serif:'Instrument Serif',Georgia,serif;--mono:'Courier Prime','Courier New',monospace;--nav:62px;color-scheme:light}
 *{box-sizing:border-box}
 html,html body{background:#f1ece2!important;background-image:none!important}
+/* a cream sheet behind everything, in case an app or the browser paints the page itself another colour */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#f1ece2;pointer-events:none}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--cream);color:var(--ink);font:400 15px/1.65 var(--mono);padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom));overflow-x:hidden}
 a{color:var(--ink);text-underline-offset:4px}a:hover{color:var(--pink)}
 img{max-width:100%;height:auto}
