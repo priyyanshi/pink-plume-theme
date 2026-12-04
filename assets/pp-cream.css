@@ -2,7 +2,7 @@
 :root{--cream:#f1ece2;--tile:#f8f4ec;--ink:#2a2725;--grey:#5d5852;--line:rgba(42,39,37,.22);--pink:#b8557e;
   --serif:'Instrument Serif',Georgia,serif;--mono:'Courier Prime','Courier New',monospace;--nav:62px;color-scheme:light}
 *{box-sizing:border-box}
-html{background:var(--cream)}
+html,html body{background:#f1ece2!important;background-image:none!important}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--cream);color:var(--ink);font:400 15px/1.65 var(--mono);padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom));overflow-x:hidden}
 a{color:var(--ink);text-underline-offset:4px}a:hover{color:var(--pink)}
 img{max-width:100%;height:auto}
