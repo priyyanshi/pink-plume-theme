@@ -1476,7 +1476,7 @@ function buildBlocks(){
    if(MV==='0'||!PORT())softCloud.position.y+=PORT()?.7:.42;   // sit a little higher in the sky
    if(PORT()&&MV==='0')softCloud.position.y-=.9;   // phones: sit a little lower
    if(MOB()&&(MV==='2'||MV==='4'||MV==='5'))softCloud.position.y-=MV==='5'?2.3:1.5;   // sit lower on tall screens
-  softCloud.visible=false;scene.add(softCloud);scene.add(camera);if(!window.PP_PLAIN)camera.add(softCloud.userData.far);softCloud.userData.far.visible=false;skyTones();};
+  softCloud.visible=false;scene.add(softCloud);scene.add(camera);camera.add(softCloud.userData.far);softCloud.userData.far.visible=false;skyTones();};
   buildSoftSpin=()=>{// the spinning variant: full all the way round, products scattered over every side
    let bx0=1e9,bx1=-1e9,bzs=0,bzw=0;BL.forEach(b=>{bx0=Math.min(bx0,b[0]-b[3]);bx1=Math.max(bx1,b[0]+b[3]);bzs+=b[2]*b[3];bzw+=b[3];});
    const RCX=(bx0+bx1)/2,RCZ=bzs/bzw,RA=[0,Math.PI/3,2*Math.PI/3].map(a=>[Math.cos(a),Math.sin(a)]);
@@ -1561,7 +1561,7 @@ function buildBlocks(){
     softCloud.userData.far=far;}
    {let lo=1e9,hi=-1e9;softCloud.children.forEach(o=>{if(stickers.includes(o)||stickers.some(sp=>sp.userData.full===o)||o===shopMesh)return;const w=Math.abs(o.scale.x)/2;lo=Math.min(lo,o.position.x-w);hi=Math.max(hi,o.position.x+w);});softCloud.position.x=-(lo+hi)/2*.86;}
    {const cxl=-softCloud.position.x/.86;let zs=0,zn=0;softCloud.children.forEach(o=>{if(o.userData.op0!==undefined){zs+=o.position.z;zn++;}});const czl=zn?zs/zn:0;softCloud.children.forEach(o=>{o.position.x-=cxl;o.position.z-=czl;});softCloud.position.x=0;if(shopBtn)shopBtn.userData.n=new THREE.Vector3(0,0,1);}   // centre the cloud's actual silhouette
-  softCloud.visible=false;scene.add(softCloud);scene.add(camera);if(!window.PP_PLAIN)camera.add(softCloud.userData.far);softCloud.userData.far.visible=false;skyTones();};
+  softCloud.visible=false;scene.add(softCloud);scene.add(camera);camera.add(softCloud.userData.far);softCloud.userData.far.visible=false;skyTones();};
   buildChunky=()=>{// coiled hank of fine pink plies, built the first time it's picked
    const gr=(p)=>{const e=.02;return new THREE.Vector3(sdf(p.x+e,p.y,p.z)-sdf(p.x-e,p.y,p.z),sdf(p.x,p.y+e,p.z)-sdf(p.x,p.y-e,p.z),sdf(p.x,p.y,p.z+e)-sdf(p.x,p.y,p.z-e)).normalize();};
    const C0=new THREE.Vector3(0,.9,0);

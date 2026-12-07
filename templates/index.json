@@ -1,10 +1,15 @@
 {
-  "layout": "theme",
+  "layout": "cloud",
   "sections": {
-    "home": {
-      "type": "pp-home",
-      "settings": {}
+    "cloud": {
+      "type": "pp-cloud",
+      "settings": {
+        "tiktok_url": "https://www.tiktok.com/@pinkplumestudio",
+        "instagram_url": "https://www.instagram.com/pinkplumestudio/",
+        "youtube_url": "https://www.youtube.com/@PinkPlumeStudio",
+        "pinterest_url": "https://ca.pinterest.com/pinkplumestudio/"
+      }
     }
   },
-  "order": ["home"]
+  "order": ["cloud"]
 }

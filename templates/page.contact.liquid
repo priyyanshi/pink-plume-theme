@@ -1,10 +1,10 @@
 {% layout 'pond' %}
-<h1 class="pp-h">say <em>hello</em></h1>
+<h1 class="pp-vh">{{ page.title }}</h1>
 <article class="pp-card pp-rte">
   {{ page.content }}
   {%- form 'contact', class: 'pp-form' -%}
     {%- if form.posted_successfully? -%}
-      <p class="pp-ok" role="status">Thank you! Your message is on its way. I'll write back soon.</p>
+      <p class="pp-ok" role="status">Thank you! Your message is on its way to the pond. I'll write back soon.</p>
     {%- else -%}
       {%- if form.errors -%}<p class="pp-err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
       <p class="pp-lead">Questions, commissions, or just a vibe? Send me a note, or write to <a href="mailto:studiopinkplume@gmail.com">studiopinkplume@gmail.com</a>.</p>

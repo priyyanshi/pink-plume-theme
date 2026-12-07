@@ -1,7 +1,6 @@
 {% layout 'pond' %}
 {%- assign cur = product.selected_or_first_available_variant -%}
 <article class="pp-card">
-  <a class="pp-back" href="{{ routes.all_products_collection_url }}">&larr; the shop</a>
   <div class="pp-pgrid">
     <div>
       <div class="pp-pmain">{%- if product.featured_image -%}{{ product.featured_image | image_url: width: 1000 | image_tag: id: 'ppMainImg', alt: product.title }}{%- endif -%}</div>
@@ -21,7 +20,7 @@
         {%- else -%}<input type="hidden" name="id" value="{{ cur.id }}">{%- endunless -%}
         <div class="pp-buyrow">
           <input class="pp-qin" type="number" name="quantity" value="1" min="1" aria-label="Quantity">
-          <button type="submit" class="pp-btn" {% unless cur.available %}disabled{% endunless %}>{% if cur.available %}add to bag{% else %}sold out{% endif %}</button>
+          <button type="submit" class="pp-btn" {% unless cur.available %}disabled{% endunless %}>{% if cur.available %}add to basket{% else %}sold out{% endif %}</button>
         </div>
       {%- endform -%}
     </div>

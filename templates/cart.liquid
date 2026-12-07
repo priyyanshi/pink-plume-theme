@@ -1,8 +1,8 @@
 {% layout 'pond' %}
 <article class="pp-card">
-  <h1 class="pp-h">your bag</h1>
+  <h1 class="pp-h">your basket</h1>
   {%- if cart.item_count == 0 -%}
-    <div class="pp-center"><p>Your bag is empty for now.</p><p><a class="pp-btn" href="{{ routes.all_products_collection_url }}">go find something pretty</a></p></div>
+    <div class="pp-center"><p>Your basket is empty for now.</p><p><a class="pp-btn" href="{{ routes.root_url }}#shop">go find something pretty</a></p></div>
   {%- else -%}
     <form action="{{ routes.cart_url }}" method="post" class="pp-cart">
       {%- for item in cart.items -%}
@@ -24,8 +24,8 @@
       <div class="pp-sum">
         <p class="pp-total">subtotal <strong>{{ cart.total_price | money }}</strong></p>
         <p class="pp-pcp">Shipping and taxes are worked out at checkout.</p>
-        <div class="pp-sumbtns"><button type="submit" name="update" class="pp-btn ghost">update bag</button>
-        <button type="submit" name="checkout" class="pp-btn">checkout</button></div>
+        <button type="submit" name="update" class="pp-btn ghost">update basket</button>
+        <button type="submit" name="checkout" class="pp-btn">checkout</button>
       </div>
     </form>
   {%- endif -%}
