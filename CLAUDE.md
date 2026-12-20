@@ -14,6 +14,11 @@ At the owner's request, `main` is **back to the Three.js cloud site** (painted s
 - **Mobile first.** The owner reviews on a phone: check 390×844 before desktop; touch targets ≥ 44px.
 - The owner disliked: pastel/plum palettes she didn't choose, cartoonish shapes, "boring" layouts with no cloud, and imitations of her cloud. Don't add effects or new ideas unasked; change one thing at a time.
 
+## Block cloud and the room inside it (20 December 2026)
+On the home page the owner's chosen **block cloud** (rose-gold blocks, arched windows, four wooden neon signs: shop, about, faq, contact) stands in for the engine's soft cloud. Scrolling up, the shop sign or a window flies in through the window to the **shop room inside the cloud**: her pieces as pink holograms with names and prices, filter and sort (a curved bar on desktop, buttons on a phone), an EXIT sign, and a tap on a piece opens its product page.
+- It lives in `assets/pp-blockcloud.js`, loaded by `sections/pp-cloud.liquid` after the engine. It was built in one piece from the design prototypes (the room's code sits inside it); edit it carefully and test the flow at phone and desktop size after any change.
+- The engine only defers to it when it is on the page (`window.__ppBlockOn`): then scroll-up and the old shop open the new room, and the lake pages are off. Without it, the engine behaves as before (the integration tests run that way).
+
 ## Files
 - The engine: `assets/pp-cloud.js` (with `assets/pp-three.min.js`); shells in `layout/theme.liquid` and `layout/pond.liquid`.
 - The Shopify `theme_screenshot`/`theme_bash` tools work on a stale copy of the theme and do not see GitHub pushes; don't trust them to check a push.
