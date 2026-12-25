@@ -168,6 +168,10 @@ body{margin:0}
 <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px">
 <sc-for list="{{hgShows}}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
 </div>
+<label style="display:flex;flex-direction:column;gap:6px"><span>Flicker speed: {{hfsTxt}}</span>
+<input type="range" min="0" max="300" step="5" value="{{hfs}}" onInput="{{hfsPick}}" onChange="{{hfsPick}}" aria-label="How fast the pieces on the bubble flicker" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
+<label style="display:flex;flex-direction:column;gap:6px"><span>Opacity: {{hgoTxt}}</span>
+<input type="range" min="0" max="100" step="1" value="{{hgo}}" onInput="{{hgoPick}}" onChange="{{hgoPick}}" aria-label="Opacity of the pieces on the bubble" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
 <label style="display:flex;flex-direction:column;gap:6px"><span>How bright: {{hgaTxt}}</span>
 <input type="range" min="10" max="150" step="1" value="{{hga}}" onInput="{{hgaPick}}" onChange="{{hgaPick}}" aria-label="How bright the pieces on the bubble are" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
 <div style="font-weight:600">Look of the pieces</div>
@@ -202,13 +206,7 @@ body{margin:0}
 <div role="listbox" aria-label="Fonts" style="max-height:176px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#1d0e19">
 <sc-for list="{{lgList}}" as="f" hint-placeholder-count="4"><button type="button" role="option" onClick="{{f.pick}}" aria-selected="{{f.on}}" style="display:block;width:100%;min-height:44px;text-align:left;padding:0 12px;border:0;border-bottom:1px solid rgba(255,255,255,.08);background:{{f.bg}};color:#fff;font:500 14px 'Space Grotesk',sans-serif;cursor:pointer">{{f.name}}</button></sc-for>
 </div><span style="opacity:.7;font-size:12px">{{lgCount}}</span></div></div>
-<div style="display:flex;gap:6px">
-<button type="button" onClick="{{lgPrev}}" aria-label="Previous font" style="flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer">← previous</button>
-<button type="button" onClick="{{lgNext}}" aria-label="Next font" style="flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer">next →</button>
-</div>
-<label style="display:flex;flex-direction:column;gap:6px"><span>Size: {{lgSizeTxt}}</span>
-<input type="range" min="24" max="120" step="1" value="{{lgSize}}" onInput="{{lgSizePick}}" onChange="{{lgSizePick}}" aria-label="Size of the name" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
-<div style="font-weight:600">Finish</div>
+<div style="font-weight:600">Colour of the name</div>
 <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px">
 <sc-for list="{{lgFins}}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
 </div>
@@ -216,6 +214,12 @@ body{margin:0}
 <sc-for list="{{lgCols}}" as="v" hint-placeholder-count="8"><button type="button" onClick="{{v.pick}}" aria-label="{{v.name}}" aria-pressed="{{v.on}}" style="width:44px;height:44px;border:{{v.bd}};border-radius:10px;cursor:pointer;background:{{v.bg}};flex:none"></button></sc-for>
 <label style="display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer">Any colour <input type="color" value="{{lgCol}}" onInput="{{lgColPick}}" onChange="{{lgColPick}}" aria-label="Pick any colour for the name" style="width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer"></label>
 </div>
+<div style="display:flex;gap:6px">
+<button type="button" onClick="{{lgPrev}}" aria-label="Previous font" style="flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer">← previous</button>
+<button type="button" onClick="{{lgNext}}" aria-label="Next font" style="flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer">next →</button>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px"><span>Size: {{lgSizeTxt}}</span>
+<input type="range" min="24" max="120" step="1" value="{{lgSize}}" onInput="{{lgSizePick}}" onChange="{{lgSizePick}}" aria-label="Size of the name" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
 <div style="font-weight:700">Shop lettering</div>
 <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:6px">
 <sc-for list="{{shopFs}}" as="m" hint-placeholder-count="6"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
@@ -420,6 +424,10 @@ body{margin:0}
 <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px">
 <sc-for list="{{hgShows}}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
 </div>
+<label style="display:flex;flex-direction:column;gap:6px"><span>Flicker speed: {{hfsTxt}}</span>
+<input type="range" min="0" max="300" step="5" value="{{hfs}}" onInput="{{hfsPick}}" onChange="{{hfsPick}}" aria-label="How fast the pieces on the bubble flicker" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
+<label style="display:flex;flex-direction:column;gap:6px"><span>Opacity: {{hgoTxt}}</span>
+<input type="range" min="0" max="100" step="1" value="{{hgo}}" onInput="{{hgoPick}}" onChange="{{hgoPick}}" aria-label="Opacity of the pieces on the bubble" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
 <label style="display:flex;flex-direction:column;gap:6px"><span>How bright: {{hgaTxt}}</span>
 <input type="range" min="10" max="150" step="1" value="{{hga}}" onInput="{{hgaPick}}" onChange="{{hgaPick}}" aria-label="How bright the pieces on the bubble are" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
 <div style="font-weight:600">Look of the pieces</div>
@@ -454,13 +462,7 @@ body{margin:0}
 <div role="listbox" aria-label="Fonts" style="max-height:176px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#1d0e19">
 <sc-for list="{{lgList}}" as="f" hint-placeholder-count="4"><button type="button" role="option" onClick="{{f.pick}}" aria-selected="{{f.on}}" style="display:block;width:100%;min-height:44px;text-align:left;padding:0 12px;border:0;border-bottom:1px solid rgba(255,255,255,.08);background:{{f.bg}};color:#fff;font:500 14px 'Space Grotesk',sans-serif;cursor:pointer">{{f.name}}</button></sc-for>
 </div><span style="opacity:.7;font-size:12px">{{lgCount}}</span></div></div>
-<div style="display:flex;gap:6px">
-<button type="button" onClick="{{lgPrev}}" aria-label="Previous font" style="flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer">← previous</button>
-<button type="button" onClick="{{lgNext}}" aria-label="Next font" style="flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer">next →</button>
-</div>
-<label style="display:flex;flex-direction:column;gap:6px"><span>Size: {{lgSizeTxt}}</span>
-<input type="range" min="24" max="120" step="1" value="{{lgSize}}" onInput="{{lgSizePick}}" onChange="{{lgSizePick}}" aria-label="Size of the name" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
-<div style="font-weight:600">Finish</div>
+<div style="font-weight:600">Colour of the name</div>
 <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px">
 <sc-for list="{{lgFins}}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
 </div>
@@ -468,6 +470,12 @@ body{margin:0}
 <sc-for list="{{lgCols}}" as="v" hint-placeholder-count="8"><button type="button" onClick="{{v.pick}}" aria-label="{{v.name}}" aria-pressed="{{v.on}}" style="width:44px;height:44px;border:{{v.bd}};border-radius:10px;cursor:pointer;background:{{v.bg}};flex:none"></button></sc-for>
 <label style="display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer">Any colour <input type="color" value="{{lgCol}}" onInput="{{lgColPick}}" onChange="{{lgColPick}}" aria-label="Pick any colour for the name" style="width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer"></label>
 </div>
+<div style="display:flex;gap:6px">
+<button type="button" onClick="{{lgPrev}}" aria-label="Previous font" style="flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer">← previous</button>
+<button type="button" onClick="{{lgNext}}" aria-label="Next font" style="flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer">next →</button>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px"><span>Size: {{lgSizeTxt}}</span>
+<input type="range" min="24" max="120" step="1" value="{{lgSize}}" onInput="{{lgSizePick}}" onChange="{{lgSizePick}}" aria-label="Size of the name" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
 <div style="font-weight:700">Shop lettering</div>
 <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:6px">
 <sc-for list="{{shopFs}}" as="m" hint-placeholder-count="6"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
