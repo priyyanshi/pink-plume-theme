@@ -121,13 +121,11 @@ body{margin:0}
 </div>
 </div>
 </div>
-<svg role="img" aria-label="Pink Plume" width="330" height="92" viewBox="0 0 330 92" style="display:{{logoDisp}};position:absolute;left:22px;top:12px;pointer-events:none;overflow:visible">
-<defs><pattern id="ppThread" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-58)"><rect width="3" height="3" fill="#F0589C"/><rect width="1.1" height="3" fill="#FF9CC8"/></pattern>
-<filter id="ppRaise" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.1" flood-color="#5A1C40" flood-opacity="0.55"/></filter></defs>
-<g filter="url(#ppRaise)" font-family="{{logoFam}}" font-weight="{{logoW}}" font-size="{{logoSize}}" font-style="{{logoStyle}}">
-<text x="6" y="64" fill="url(#ppThread)" stroke="#C22F74" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Pink Plume</text>
-<text x="6" y="64" fill="none" stroke="#FFD3E6" stroke-width="1.1" stroke-dasharray="3.4 2.6" stroke-linecap="round">Pink Plume</text>
-</g></svg>
+<svg role="img" aria-label="Pink Plume" width="10" height="10" style="display:{{lgDisp}};position:absolute;left:22px;top:12px;pointer-events:none;overflow:visible;z-index:30">
+<defs><linearGradient id="ppSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.2" stop-color="#E6E9EE"/><stop offset="0.46" stop-color="#9BA2AE"/><stop offset="0.52" stop-color="#4B505A"/><stop offset="0.58" stop-color="#C6CBD3"/><stop offset="0.8" stop-color="#F5F7FA"/><stop offset="1" stop-color="#8C929D"/></linearGradient>
+<filter id="ppMetal" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/><feSpecularLighting in="b" surfaceScale="3" specularConstant="1.2" specularExponent="35" lighting-color="#FFFFFF" result="s"><fePointLight x="120" y="-160" z="200"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="sp"/><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1A0A14" flood-opacity="0.55" in="SourceGraphic" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="sp"/></feMerge></filter>
+<filter id="ppSoft" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#2A0A1A" flood-opacity="0.45"/></filter></defs>
+<text x="0" y="{{lgY}}" font-family="{{lgFam}}" font-size="{{lgSize}}" fill="{{lgFill}}" stroke="{{lgStroke}}" stroke-width="{{lgSw}}" filter="{{lgFilt}}">Pink Plume</text></svg>
 <div ref="{{setMenuL}}" tabindex="-1" aria-label="Pink Plume pages: rooms above rooms. Arrow keys move between them, Enter goes in." style="position:absolute;inset:0;display:{{menuDisp}};background:#12040a;outline:none;touch-action:none">
 <canvas ref="{{setMenuCv}}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
 <button type="button" onClick="{{mBack}}" style="position:absolute;left:clamp(12px,3vw,28px);top:clamp(12px,3vw,24px);min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(255,255,255,.35);background:rgba(40,10,26,.55);color:#fff;font:500 14px 'Space Grotesk',sans-serif;cursor:pointer">← back to the bubble</button>
@@ -143,7 +141,7 @@ body{margin:0}
 </div>
 
 <button type="button" onClick="{{ctlToggle}}" aria-expanded="{{ctlOpenS}}" aria-controls="ppCtl" style="position:absolute;left:16px;bottom:16px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,0.6);border-radius:22px;background:rgba(30,14,26,0.6);color:#FFFFFF;font:600 13px 'Space Grotesk',sans-serif;letter-spacing:.02em;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:40">{{ctlLabel}}</button>
-<div id="ppCtl" role="group" aria-label="Room controls" style="display:{{ctlPanel}};position:absolute;left:16px;bottom:70px;width:min(340px, calc(100% - 32px));max-height:calc(100% - 100px);overflow:auto;box-sizing:border-box;padding:16px;border-radius:16px;background:rgba(24,12,22,0.78);color:#FFFFFF;font:500 13px 'Space Grotesk',sans-serif;flex-direction:column;gap:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:40">
+<div id="ppCtl" role="group" aria-label="Room controls" style="display:{{ctlPanel}};position:absolute;left:16px;bottom:70px;width:min(340px, calc(100% - 32px));max-height:min(48%, 430px);overflow:auto;box-sizing:border-box;padding:16px;border-radius:16px;background:rgba(24,12,22,0.78);color:#FFFFFF;font:500 13px 'Space Grotesk',sans-serif;flex-direction:column;gap:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:40">
 <div style="display:flex;flex-direction:column;gap:8px">
 <div style="font-weight:700">Background</div>
 <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:6px">
@@ -166,6 +164,10 @@ body{margin:0}
 <input type="range" min="60" max="170" step="1" value="{{cdist}}" onInput="{{cdistPick}}" onChange="{{cdistPick}}" aria-label="How far back the view stands" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
 </div>
 <div style="display:{{wallDisp}};flex-direction:column;gap:8px">
+<div style="font-weight:700">Wall of pieces</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px">
+<sc-for list="{{wLooks}}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
+</div>
 <label style="display:flex;flex-direction:column;gap:6px"><span>Size of the pieces: {{wtsTxt}}</span>
 <input type="range" min="8" max="48" step="1" value="{{wts}}" onInput="{{wtsPick}}" onChange="{{wtsPick}}" aria-label="Size of the little pictures in the wall" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
 </div>
@@ -183,9 +185,27 @@ body{margin:0}
 <input type="range" min="0" max="100" step="1" value="{{stx}}" onInput="{{stxPick}}" onChange="{{stxPick}}" aria-label="Texture and shadow on the backdrop" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
 </div>
 <div style="display:flex;flex-direction:column;gap:8px">
-<div style="font-weight:700">Pink Plume lettering</div>
-<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:6px">
-<sc-for list="{{logoFs}}" as="m" hint-placeholder-count="6"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
+<div style="font-weight:700">The name, Pink Plume</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px">
+<sc-for list="{{lgShows}}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px"><span>Font (every Google font): {{lgFont}}</span>
+<select value="{{lgFont}}" onChange="{{lgFontPick}}" aria-label="Font for the name" style="min-height:44px;font-size:16px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:#2a1424;color:#fff;padding:0 10px">
+<sc-for list="{{lgFonts}}" as="f" hint-placeholder-count="12"><option value="{{f}}">{{f}}</option></sc-for>
+</select></label>
+<div style="display:flex;gap:6px">
+<button type="button" onClick="{{lgPrev}}" aria-label="Previous font" style="flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer">← previous</button>
+<button type="button" onClick="{{lgNext}}" aria-label="Next font" style="flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer">next →</button>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px"><span>Size: {{lgSizeTxt}}</span>
+<input type="range" min="24" max="120" step="1" value="{{lgSize}}" onInput="{{lgSizePick}}" onChange="{{lgSizePick}}" aria-label="Size of the name" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
+<div style="font-weight:600">Finish</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px">
+<sc-for list="{{lgFins}}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
+</div>
+<div style="display:{{lgColDisp}};flex-wrap:wrap;gap:6px">
+<sc-for list="{{lgCols}}" as="v" hint-placeholder-count="8"><button type="button" onClick="{{v.pick}}" aria-label="{{v.name}}" aria-pressed="{{v.on}}" style="width:44px;height:44px;border:{{v.bd}};border-radius:10px;cursor:pointer;background:{{v.bg}};flex:none"></button></sc-for>
+<label style="display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer">Any colour <input type="color" value="{{lgCol}}" onInput="{{lgColPick}}" onChange="{{lgColPick}}" aria-label="Pick any colour for the name" style="width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer"></label>
 </div>
 <div style="font-weight:700">Shop lettering</div>
 <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:6px">
@@ -344,13 +364,11 @@ body{margin:0}
 </div>
 </div>
 </div>
-<svg role="img" aria-label="Pink Plume" width="216" height="60" viewBox="0 0 330 92" style="display:{{logoDisp}};position:absolute;left:14px;top:40px;pointer-events:none;overflow:visible">
-<defs><pattern id="ppThread" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-58)"><rect width="3" height="3" fill="#F0589C"/><rect width="1.1" height="3" fill="#FF9CC8"/></pattern>
-<filter id="ppRaise" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.1" flood-color="#5A1C40" flood-opacity="0.55"/></filter></defs>
-<g filter="url(#ppRaise)" font-family="{{logoFam}}" font-weight="{{logoW}}" font-size="{{logoSize}}" font-style="{{logoStyle}}">
-<text x="6" y="64" fill="url(#ppThread)" stroke="#C22F74" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">Pink Plume</text>
-<text x="6" y="64" fill="none" stroke="#FFD3E6" stroke-width="1.1" stroke-dasharray="3.4 2.6" stroke-linecap="round">Pink Plume</text>
-</g></svg>
+<svg role="img" aria-label="Pink Plume" width="10" height="10" style="display:{{lgDisp}};position:absolute;left:14px;top:40px;pointer-events:none;overflow:visible;z-index:30">
+<defs><linearGradient id="ppSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.2" stop-color="#E6E9EE"/><stop offset="0.46" stop-color="#9BA2AE"/><stop offset="0.52" stop-color="#4B505A"/><stop offset="0.58" stop-color="#C6CBD3"/><stop offset="0.8" stop-color="#F5F7FA"/><stop offset="1" stop-color="#8C929D"/></linearGradient>
+<filter id="ppMetal" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/><feSpecularLighting in="b" surfaceScale="3" specularConstant="1.2" specularExponent="35" lighting-color="#FFFFFF" result="s"><fePointLight x="120" y="-160" z="200"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="sp"/><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1A0A14" flood-opacity="0.55" in="SourceGraphic" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="sp"/></feMerge></filter>
+<filter id="ppSoft" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#2A0A1A" flood-opacity="0.45"/></filter></defs>
+<text x="0" y="{{lgY}}" font-family="{{lgFam}}" font-size="{{lgSize}}" fill="{{lgFill}}" stroke="{{lgStroke}}" stroke-width="{{lgSw}}" filter="{{lgFilt}}">Pink Plume</text></svg>
 <div ref="{{setMenuL}}" tabindex="-1" aria-label="Pink Plume pages: rooms above rooms. Arrow keys move between them, Enter goes in." style="position:absolute;inset:0;display:{{menuDisp}};background:#12040a;outline:none;touch-action:none">
 <canvas ref="{{setMenuCv}}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
 <button type="button" onClick="{{mBack}}" style="position:absolute;left:clamp(12px,3vw,28px);top:clamp(12px,3vw,24px);min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(255,255,255,.35);background:rgba(40,10,26,.55);color:#fff;font:500 14px 'Space Grotesk',sans-serif;cursor:pointer">← back to the bubble</button>
@@ -366,7 +384,7 @@ body{margin:0}
 </div>
 
 <button type="button" onClick="{{ctlToggle}}" aria-expanded="{{ctlOpenS}}" aria-controls="ppCtl" style="position:absolute;left:16px;bottom:16px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,0.6);border-radius:22px;background:rgba(30,14,26,0.6);color:#FFFFFF;font:600 13px 'Space Grotesk',sans-serif;letter-spacing:.02em;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:40">{{ctlLabel}}</button>
-<div id="ppCtl" role="group" aria-label="Room controls" style="display:{{ctlPanel}};position:absolute;left:16px;bottom:70px;width:min(340px, calc(100% - 32px));max-height:calc(100% - 100px);overflow:auto;box-sizing:border-box;padding:16px;border-radius:16px;background:rgba(24,12,22,0.78);color:#FFFFFF;font:500 13px 'Space Grotesk',sans-serif;flex-direction:column;gap:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:40">
+<div id="ppCtl" role="group" aria-label="Room controls" style="display:{{ctlPanel}};position:absolute;left:16px;bottom:70px;width:min(340px, calc(100% - 32px));max-height:min(48%, 430px);overflow:auto;box-sizing:border-box;padding:16px;border-radius:16px;background:rgba(24,12,22,0.78);color:#FFFFFF;font:500 13px 'Space Grotesk',sans-serif;flex-direction:column;gap:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:40">
 <div style="display:flex;flex-direction:column;gap:8px">
 <div style="font-weight:700">Background</div>
 <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:6px">
@@ -389,6 +407,10 @@ body{margin:0}
 <input type="range" min="60" max="170" step="1" value="{{cdist}}" onInput="{{cdistPick}}" onChange="{{cdistPick}}" aria-label="How far back the view stands" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
 </div>
 <div style="display:{{wallDisp}};flex-direction:column;gap:8px">
+<div style="font-weight:700">Wall of pieces</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px">
+<sc-for list="{{wLooks}}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
+</div>
 <label style="display:flex;flex-direction:column;gap:6px"><span>Size of the pieces: {{wtsTxt}}</span>
 <input type="range" min="8" max="48" step="1" value="{{wts}}" onInput="{{wtsPick}}" onChange="{{wtsPick}}" aria-label="Size of the little pictures in the wall" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
 </div>
@@ -406,9 +428,27 @@ body{margin:0}
 <input type="range" min="0" max="100" step="1" value="{{stx}}" onInput="{{stxPick}}" onChange="{{stxPick}}" aria-label="Texture and shadow on the backdrop" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
 </div>
 <div style="display:flex;flex-direction:column;gap:8px">
-<div style="font-weight:700">Pink Plume lettering</div>
-<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:6px">
-<sc-for list="{{logoFs}}" as="m" hint-placeholder-count="6"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
+<div style="font-weight:700">The name, Pink Plume</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px">
+<sc-for list="{{lgShows}}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px"><span>Font (every Google font): {{lgFont}}</span>
+<select value="{{lgFont}}" onChange="{{lgFontPick}}" aria-label="Font for the name" style="min-height:44px;font-size:16px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:#2a1424;color:#fff;padding:0 10px">
+<sc-for list="{{lgFonts}}" as="f" hint-placeholder-count="12"><option value="{{f}}">{{f}}</option></sc-for>
+</select></label>
+<div style="display:flex;gap:6px">
+<button type="button" onClick="{{lgPrev}}" aria-label="Previous font" style="flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer">← previous</button>
+<button type="button" onClick="{{lgNext}}" aria-label="Next font" style="flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer">next →</button>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px"><span>Size: {{lgSizeTxt}}</span>
+<input type="range" min="24" max="120" step="1" value="{{lgSize}}" onInput="{{lgSizePick}}" onChange="{{lgSizePick}}" aria-label="Size of the name" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
+<div style="font-weight:600">Finish</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px">
+<sc-for list="{{lgFins}}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
+</div>
+<div style="display:{{lgColDisp}};flex-wrap:wrap;gap:6px">
+<sc-for list="{{lgCols}}" as="v" hint-placeholder-count="8"><button type="button" onClick="{{v.pick}}" aria-label="{{v.name}}" aria-pressed="{{v.on}}" style="width:44px;height:44px;border:{{v.bd}};border-radius:10px;cursor:pointer;background:{{v.bg}};flex:none"></button></sc-for>
+<label style="display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer">Any colour <input type="color" value="{{lgCol}}" onInput="{{lgColPick}}" onChange="{{lgColPick}}" aria-label="Pick any colour for the name" style="width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer"></label>
 </div>
 <div style="font-weight:700">Shop lettering</div>
 <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:6px">
@@ -485,17 +525,21 @@ body{margin:0}
 <script src="{{ 'pp-dc.js' | asset_url }}"></script>
 <script>
   (function () {
-    // the phone design on narrow, tall screens, the desktop one elsewhere; drawn at its own size and scaled to fit the whole screen
-    var phone = window.innerWidth < 700 || window.innerWidth / window.innerHeight < 0.8, tag = phone ? 'p' : 'd', W = phone ? 390 : 1280, H = phone ? 844 : 860;
+    // the phone design on narrow, tall screens, the desktop one elsewhere
+    var phone = window.innerWidth < 700 || window.innerWidth / window.innerHeight < 0.8, tag = phone ? 'p' : 'd';
     var s = document.createElement('script');
     s.src = tag === 'p' ? {{ 'pp-bubble-p.js' | asset_url | json }} : {{ 'pp-bubble-d.js' | asset_url | json }};
     s.onload = function () {
+      // the design is drawn at the screen's own size: its width and height are written into its code before it runs
+      var SW = Math.round(window.innerWidth), SH = Math.round(window.innerHeight);
+      var src = window.PP_SRC.replace(/\/\*VW\*\/\d+/g, '/*VW*/' + SW).replace(/\/\*VH\*\/\d+/g, '/*VH*/' + SH)
+        .replace(/\/\*VW2\*\/\d+/g, '/*VW2*/' + Math.round(SW / 2)).replace(/\/\*VH2\*\/\d+/g, '/*VH2*/' + Math.round(SH / 2));
+      (new Function(src))();
       var stage = document.getElementById('ppStage');
       window.PPMount(stage, document.getElementById('ppTpl-' + tag), window.PPBubbleComp);
-      var fit = function () { var root = stage.firstElementChild; while (root && root.nodeType !== 1) root = root.nextElementSibling; if (!root) return;
-        var k = Math.min(window.innerWidth / W, window.innerHeight / H), x = (window.innerWidth - W * k) / 2, y = (window.innerHeight - H * k) / 2;
-        root.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + k + ')'; };
-      fit(); window.addEventListener('resize', fit);
+      var root = stage.firstElementChild; if (root) { root.style.width = SW + 'px'; root.style.height = SH + 'px'; root.style.transform = 'none'; }
+      var w0 = SW, h0 = SH;   // a real change of screen (turning the phone, resizing the window a lot) draws it again at the new size
+      window.addEventListener('resize', function () { var w = window.innerWidth, h = window.innerHeight; if (Math.abs(w - w0) / w0 > 0.15 || Math.abs(h - h0) / h0 > 0.25) location.reload(); });
     };
     document.body.appendChild(s);
   })();
