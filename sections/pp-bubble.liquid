@@ -164,7 +164,13 @@ body{margin:0}
 <input type="range" min="60" max="170" step="1" value="{{cdist}}" onInput="{{cdistPick}}" onChange="{{cdistPick}}" aria-label="How far back the view stands" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
 </div>
 <div style="display:{{wallDisp}};flex-direction:column;gap:8px">
-<div style="font-weight:700">Wall of pieces</div>
+<div style="font-weight:700">Pieces on the bubble</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px">
+<sc-for list="{{hgShows}}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px"><span>How bright: {{hgaTxt}}</span>
+<input type="range" min="10" max="150" step="1" value="{{hga}}" onInput="{{hgaPick}}" onChange="{{hgaPick}}" aria-label="How bright the pieces on the bubble are" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
+<div style="font-weight:600">Look of the pieces</div>
 <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px">
 <sc-for list="{{wLooks}}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
 </div>
@@ -407,7 +413,13 @@ body{margin:0}
 <input type="range" min="60" max="170" step="1" value="{{cdist}}" onInput="{{cdistPick}}" onChange="{{cdistPick}}" aria-label="How far back the view stands" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
 </div>
 <div style="display:{{wallDisp}};flex-direction:column;gap:8px">
-<div style="font-weight:700">Wall of pieces</div>
+<div style="font-weight:700">Pieces on the bubble</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px">
+<sc-for list="{{hgShows}}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px"><span>How bright: {{hgaTxt}}</span>
+<input type="range" min="10" max="150" step="1" value="{{hga}}" onInput="{{hgaPick}}" onChange="{{hgaPick}}" aria-label="How bright the pieces on the bubble are" style="width:100%;min-height:44px;accent-color:#F4C6D6"></label>
+<div style="font-weight:600">Look of the pieces</div>
 <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px">
 <sc-for list="{{wLooks}}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height:44px;border:{{m.bd}};border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.08);color:#FFFFFF;font:600 12px 'Space Grotesk',sans-serif">{{m.name}}</button></sc-for>
 </div>
