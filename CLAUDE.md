@@ -14,6 +14,11 @@ At the owner's request, `main` is **back to the Three.js cloud site** (painted s
 - **Mobile first.** The owner reviews on a phone: check 390×844 before desktop; touch targets ≥ 44px.
 - The owner disliked: pastel/plum palettes she didn't choose, cartoonish shapes, "boring" layouts with no cloud, and imitations of her cloud. Don't add effects or new ideas unasked; change one thing at a time.
 
+## Glass bubble home (24 December 2026)
+At the owner's request the home page is now the **glass bubble** from the design prototype ("Pink Plume orb", boards GlassCloudRoom/GlassCloudRoomPhone): a twisting pink glass bubble over a flickering wall of her pieces (her real product photos from `PP_DATA`); scroll in and the bubble opens into a milky-glass wormhole that ends in the rooms-above-rooms menu (shop, about, faq, contact, with a vertical rail); shop opens the shop room. A Controls button keeps every design control.
+- Files: `sections/pp-bubble.liquid` (data, markup in `{% raw %}` templates), `layout/bubble.liquid`, `assets/pp-dc.js` (the small runtime that fills the prototype's `{{bindings}}`), `assets/pp-bubble-d.js` / `pp-bubble-p.js` (generated from the prototype boards: change the prototype and regenerate, don't hand-edit). The phone design is used on narrow screens; each is drawn at its design size and scaled to fit.
+- The block cloud home is kept on the branch `blockcloud-version` (commit 2fcb5b2).
+
 ## Block cloud and the room inside it (20 December 2026)
 On the home page the owner's chosen **block cloud** (rose-gold blocks, arched windows, four wooden neon signs: shop, about, faq, contact) stands in for the engine's soft cloud. Scrolling up, the shop sign or a window flies in through the window to the **shop room inside the cloud**: her pieces as pink holograms with names and prices, filter and sort (a curved bar on desktop, buttons on a phone), an EXIT sign, and a tap on a piece opens its product page.
 - It lives in `assets/pp-blockcloud.js`, loaded by `sections/pp-cloud.liquid` after the engine. It was built in one piece from the design prototypes (the room's code sits inside it); edit it carefully and test the flow at phone and desktop size after any change.

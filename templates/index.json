@@ -1,20 +1,12 @@
 {
-  "layout": "cloud",
+  "layout": "bubble",
   "sections": {
-    "cloud": {
-      "type": "pp-cloud",
-      "settings": {
-        "bg_blur": 1,
-        "overlay_color": "#FFFFFF",
-        "overlay_opacity": 0,
-        "tiktok_url": "https://www.tiktok.com/@pinkplumestudio",
-        "instagram_url": "https://www.instagram.com/pinkplumestudio/",
-        "youtube_url": "https://www.youtube.com/@PinkPlumeStudio",
-        "pinterest_url": "https://ca.pinterest.com/pinkplumestudio/"
-      }
+    "bubble": {
+      "type": "pp-bubble",
+      "settings": {}
     }
   },
   "order": [
-    "cloud"
+    "bubble"
   ]
 }
